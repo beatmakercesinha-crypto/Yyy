@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --ink: #15130f;
+    --ink-soft: #211d17;
+    --paper: #e9ddc3;
+    --paper-dim: #d9caa8;
+    --paper-line: #b8a67e;
+    --red: #8a2e22;
+    --red-glow: rgba(138, 46, 34, 0.25);
+    --green: #33502f;
+    --green-glow: rgba(51, 80, 47, 0.25);
+    --amber: #a97a20;
+    --amber-glow: rgba(169, 122, 32, 0.25);
+    --teal: #3a6664;
+    --cream: #f2ead4;
+    --neon-red: #FF3E00;
+    --neon-green: #00FF41;
+    --neon-amber: #FFB800;
+    --bg-dark: #0F0F0F;
+    --surface: #1A1A1A;
+    --surface-alt: #050505;
+    --surface-subtle: #141414;
+    --line: #333333;
+    --f-display: 'Courier New', Courier, monospace;
+    --f-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    --f-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  }
+}
+
+.font-display {
+  font-family: var(--f-display);
+}
+
+.font-body {
+  font-family: var(--f-body);
+}
+
+.font-mono {
+  font-family: var(--f-mono);
+}
+
+/* Paper lined overlay pattern */
+.paper-texture {
+  background: linear-gradient(180deg, var(--paper) 0%, var(--paper-dim) 100%);
+  position: relative;
+}
+
+.paper-texture::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.025) 0px, rgba(0, 0, 0, 0.025) 1px, transparent 1px, transparent 3px);
+  pointer-events: none;
+}
+
+/* Dark grid background */
+.brutalist-grid {
+  background-color: var(--ink);
+  background-image:
+    radial-gradient(ellipse at 20% -10%, #262019 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 110%, #1c1712 0%, transparent 55%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 24px 24px, 24px 24px;
+}
+
+/* Authentic physical stamp animations */
+.stamp-fake {
+  border: 3px solid var(--red);
+  color: var(--red);
+  background: rgba(138, 46, 34, 0.06);
+  border-radius: 6px;
+  transform: rotate(-6deg) scale(0);
+  animation: stampIn 0.38s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+
+.stamp-real {
+  border: 3px solid var(--green);
+  color: var(--green);
+  background: rgba(51, 80, 47, 0.07);
+  border-radius: 6px;
+  transform: rotate(-6deg) scale(0);
+  animation: stampIn 0.38s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+
+.stamp-uncertain {
+  border: 3px solid var(--amber);
+  color: var(--amber);
+  background: rgba(169, 122, 32, 0.08);
+  border-radius: 6px;
+  transform: rotate(-6deg) scale(0);
+  animation: stampIn 0.38s cubic-bezier(0.2, 1.6, 0.4, 1) forwards;
+}
+
+@keyframes stampIn {
+  0% {
+    transform: rotate(-6deg) scale(2.2);
+    opacity: 0;
+  }
+  60% {
+    transform: rotate(-6deg) scale(0.92);
+    opacity: 1;
+  }
+  100% {
+    transform: rotate(-6deg) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Glowing helpers */
+.glow-green {
+  box-shadow: 0 0 10px rgba(51, 80, 47, 0.6);
+}
+
+.glow-red {
+  box-shadow: 0 0 12px rgba(138, 46, 34, 0.6);
+}
+
+/* Custom terminal scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #15130f;
+  border-left: 1px solid #33291d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #33291d;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5a5237;
+}

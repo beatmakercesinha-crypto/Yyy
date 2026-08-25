@@ -1,0 +1,8 @@
+{
+  "name": "Fato ou Fake - Central Profissional de Checagem & Perícia Forense de IA",
+  "description": "Plataforma profissional de verificação de fatos, perícia forense de metadados EXIF/C2PA, detecção de deepfakes/IA em áudio, vídeo e imagem, geração de laudos técnicos e integração REST para Kodular Creator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
