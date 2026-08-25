@@ -1,0 +1,4 @@
+/api/health
+/api/verify
+/api/verify-claim
+/api/verify-media
